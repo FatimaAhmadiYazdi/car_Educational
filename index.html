@@ -1,150 +1,230 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>کلاس تعاملی کار و فناوری | پودمان خودرو</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10172f">
+<title>پودمان خودرو | کار و فناوری پایه نهم</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{--navy:#132238;--blue:#2878d0;--cyan:#37c6d0;--orange:#ffad42;--green:#21a67a;--red:#e45c65;--paper:#f4f7fb;--ink:#17263b;--muted:#66758a}
-*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
-button{font:inherit;cursor:pointer;border:0}.app{min-height:100vh;display:flex;flex-direction:column}
-.top{background:linear-gradient(115deg,#132238,#1c4772);color:white;padding:13px 5vw;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:10;box-shadow:0 5px 22px #12243a22}
-.brand{font-weight:900;font-size:16px}.top small{color:#c6d8ed}.progress{height:5px;background:#ffffff2b;flex:1;max-width:260px;border-radius:20px;overflow:hidden}.progress span{height:100%;display:block;background:var(--cyan);width:0;transition:.4s}
-main{width:min(1050px,94%);margin:26px auto 100px}.slide{display:none;animation:enter .55s ease both}.slide.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hero{background:linear-gradient(135deg,#153251,#2677b5);color:white;border-radius:26px;padding:clamp(24px,5vw,55px);position:relative;overflow:hidden;min-height:330px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px}
-.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff25;border-radius:50%;left:-90px;top:-130px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}
-.kicker{color:#9fe9ed;font-weight:700;letter-spacing:.3px}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.35;margin:10px 0}.hero p{color:#d8e8f6;line-height:2}.hero-art{font-size:clamp(100px,17vw,190px);text-align:center;filter:drop-shadow(0 18px 15px #06192c55);animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-13px) rotate(-2deg)}}
-.btn{padding:11px 22px;border-radius:13px;background:var(--blue);color:white;font-weight:700;box-shadow:0 5px 14px #2878d033;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn.secondary{background:#e8f1fb;color:#205b95;box-shadow:none}.btn.green{background:var(--green)}.btn.orange{background:var(--orange);color:#4a2d00}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.heading{display:flex;align-items:center;gap:13px;margin:8px 0 20px}.number{width:44px;height:44px;border-radius:14px;background:#dcecff;color:#1c67ae;display:grid;place-items:center;font-weight:900}.heading h2{margin:0;font-size:clamp(23px,3vw,32px)}.sub{color:var(--muted);margin:4px 0 22px;line-height:1.9}
-.panel{background:white;border:1px solid #e6edf5;border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:0 10px 28px #19314d0a;margin:16px 0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.part{background:#f8fbff;border:1px solid #e4edf7;border-radius:18px;padding:17px;transition:.25s;position:relative;overflow:hidden}.part:hover{transform:translateY(-5px);box-shadow:0 12px 25px #1c47721a}.part .emoji{font-size:37px}.part h3{margin:7px 0 4px;font-size:17px}.part p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
-.pill{display:inline-block;background:#e8f7f8;color:#167c85;padding:5px 11px;border-radius:30px;font-size:12px;font-weight:700}
-.callout{border-right:4px solid var(--orange);background:#fff7e9;padding:14px 17px;border-radius:12px;line-height:1.9;margin:15px 0}
-.car-wrap{background:linear-gradient(#e9f5ff,#f8fbff);border-radius:20px;padding:22px;text-align:center;overflow:hidden}
-.car{font-size:100px;display:inline-block;animation:drive 4s ease-in-out infinite}@keyframes drive{0%,100%{transform:translateX(12px)}50%{transform:translateX(-12px)}}
-.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.step{display:flex;gap:12px;align-items:flex-start;background:#f7faff;padding:14px;border-radius:15px}.step b{background:#dcecff;color:#1d68ac;width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center}
-.quiz-question{font-size:20px;font-weight:800;line-height:1.8;margin-bottom:16px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}.answer{background:#f3f7fc;color:#21344d;border:2px solid transparent;border-radius:14px;padding:13px;text-align:right;font-weight:600;transition:.2s}.answer:hover{border-color:#9fc6ec}.answer.correct{background:#e7f8f0;border-color:#35b782;color:#126c4c}.answer.wrong{background:#fff0f0;border-color:#e87979;color:#a52e37}.feedback{min-height:35px;font-weight:700;margin:14px 0;color:var(--muted)}
-.score{font-size:20px;font-weight:900;color:var(--green)}
-.match-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.match-item{background:#f5f8fc;border:2px solid #e6edf5;padding:15px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.match-item select{font:inherit;padding:8px;border:1px solid #cbd8e7;border-radius:9px;background:white;max-width:60%}
-.checklist{width:100%;border-collapse:collapse;margin:10px 0}.checklist th,.checklist td{padding:12px;border-bottom:1px solid #e8edf4;text-align:right}.checklist th{background:#edf5fd;color:#275d91}
-.timer{font-size:34px;font-weight:900;color:#236eae;font-variant-numeric:tabular-nums}
-.footer-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid #e5ebf2;padding:12px 4vw;display:flex;justify-content:center;align-items:center;gap:12px;z-index:12}.counter{color:var(--muted);font-size:13px;min-width:80px;text-align:center}
-.lesson-tag{font-size:13px;color:var(--muted);margin-bottom:8px}.big-icon{font-size:72px;text-align:center;animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(-8px)}}
-.hidden{display:none!important}.finish{text-align:center;padding:35px}.finish .big-icon{font-size:90px}
-@media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center}.hero-art{font-size:110px}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.match-list{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.top{padding:11px 4vw}.brand{font-size:13px}.progress{max-width:90px}}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.footer-nav{gap:7px}.btn{padding:10px 14px}}
+:root{--bg:#0b1022;--panel:#151d38;--panel2:#1d2949;--ink:#f4f6ff;--muted:#b7c1df;--cyan:#59e1df;--pink:#ff83b7;--yellow:#ffd36e;--green:#8ce5b2;--line:#344366;--shadow:0 22px 70px #0007}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 10%,#25325b 0,transparent 28%),radial-gradient(circle at 90% 90%,#25234c 0,transparent 30%),var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
+button{font:inherit;cursor:pointer}.top{position:sticky;top:0;z-index:10;background:#0b1022df;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 4vw;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:-.4px}.brand span{color:var(--cyan)}.top small{color:var(--muted)}.progress{height:4px;background:#283451}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .3s}
+.wrap{max-width:1120px;margin:auto;padding:28px 22px 90px}.slide{display:none;min-height:75vh;animation:rise .35s ease}.slide.active{display:flex;flex-direction:column;justify-content:center}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kicker{color:var(--cyan);font-weight:800;font-size:.92rem}.hero{min-height:76vh;position:relative;overflow:hidden}.hero:after{content:"🚗";position:absolute;left:2%;bottom:0;font-size:clamp(7rem,20vw,15rem);opacity:.12;transform:rotate(-8deg);pointer-events:none}.hero h1{font-size:clamp(2.5rem,7vw,5.4rem);line-height:1.25;margin:12px 0}.gradient{background:linear-gradient(90deg,var(--cyan),#c5a5ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:1.2rem;color:var(--muted);max-width:760px}.pill{display:inline-flex;padding:5px 13px;border:1px solid #53648c;border-radius:99px;color:var(--muted);font-size:.86rem;margin:5px 4px}
+h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.35;margin:5px 0 16px}h3{margin:0 0 8px;font-size:1.18rem;color:var(--cyan)}p{margin:8px 0 14px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:18px 0}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:linear-gradient(145deg,#1b2646,#121a32);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}.card p:last-child{margin-bottom:0}.icon{font-size:2rem;display:block;margin-bottom:5px}.callout{border-right:4px solid var(--yellow);background:#3a3040;padding:14px 18px;border-radius:14px;margin:16px 0}.safe{border-color:var(--green);background:#183a39}.danger{border-color:#ff8c9a;background:#422638}.tag{font-size:.78rem;color:#10172f;background:var(--cyan);padding:3px 10px;border-radius:30px;font-weight:900;display:inline-block}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:8px 52px 8px 0;margin:8px 0;border-bottom:1px solid #344366}.steps li:before{content:counter(step);position:absolute;right:0;top:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);color:var(--cyan);font-weight:900}
+.diagram{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:#10182f;border:1px dashed #596b94;padding:20px;border-radius:20px;margin:18px 0}.part{padding:12px 16px;border-radius:14px;background:#28365d;text-align:center;min-width:120px}.arrow{color:var(--pink);font-size:1.5rem}.table{width:100%;border-collapse:collapse;margin:15px 0;background:#121a32;border-radius:14px;overflow:hidden}.table th,.table td{padding:12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}.table th{color:var(--cyan);background:#202c4d}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:12;padding:12px 4vw calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:12px;background:#0b1022eF;border-top:1px solid var(--line);backdrop-filter:blur(12px)}.btn{border:0;border-radius:13px;padding:10px 20px;font-weight:800;background:var(--cyan);color:#10172f}.btn.secondary{background:#263455;color:var(--ink);border:1px solid #52658c}.btn:disabled{opacity:.35;cursor:not-allowed}.counter{color:var(--muted);min-width:90px;text-align:center}
+.quiz{background:#111a33;padding:18px;border-radius:18px;border:1px solid var(--line);margin:14px 0}.quiz label{display:block;padding:7px 10px;margin:6px 0;background:#202c4d;border-radius:10px;cursor:pointer}.feedback{min-height:30px;color:var(--yellow);font-weight:700}.checklist label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}input[type=checkbox],input[type=radio]{accent-color:#59e1df;margin-top:8px;transform:scale(1.2)}
+footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:35px}
+@media(max-width:700px){.grid,.grid.three{grid-template-columns:1fr}.wrap{padding:22px 15px 100px}.top small{display:none}.slide{min-height:78vh}.card{padding:16px}.nav{gap:7px}.btn{padding:9px 13px}}
+@media print{body{background:white;color:#111}.top,.nav,.progress{display:none!important}.wrap{max-width:none;padding:0}.slide{display:block!important;min-height:0;page-break-after:always;padding:25px;color:#111}.card,.quiz,.table,.diagram{background:#f4f6fa;color:#111;box-shadow:none;border:1px solid #aaa}.muted{color:#444}.callout,.safe,.danger{background:#eee;color:#111}h3{color:#075b62}}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="top"><div><div class="brand">🚗 کار و فناوری | پایه نهم</div><small>پودمان خودرو · کلاس تعاملی ۴۵ دقیقه‌ای</small></div><div class="progress"><span id="bar"></span></div><small id="topCount">۱ از ۸</small></header>
-<main>
-<section class="slide active">
- <div class="hero"><div><div class="kicker">یادگیری با مشاهده و بازی</div><h1>دنیای خودرو<br>از موتور تا ایمنی</h1><p>در این کلاس با بخش‌های مهم خودرو، بازدیدهای دوره‌ای و نکات ایمنی آشنا می‌شویم. آماده‌ای؟</p><button class="btn orange" onclick="next()">شروع کلاس ←</button></div><div class="hero-art">🚘</div></div>
- <div class="panel"><span class="pill">نقشه راه کلاس</span><div class="steps" style="margin-top:14px"><div class="step"><b>۱</b><div><strong>شناخت خودرو</strong><br><small>اجزا و وظایف آن‌ها</small></div></div><div class="step"><b>۲</b><div><strong>نگهداری</strong><br><small>بازدیدهای دوره‌ای</small></div></div><div class="step"><b>۳</b><div><strong>ایمنی</strong><br><small>رفتارهای درست و نادرست</small></div></div><div class="step"><b>۴</b><div><strong>بازی و ارزشیابی</strong><br><small>سنجش آموخته‌ها</small></div></div></div></div>
+<header class="top"><div class="brand">🔧 کار و فناوری <span> | پودمان خودرو</span></div><small>پایه نهم · کلاس مجازی ۴۵ دقیقه‌ای</small><div id="topCount">۱ / ۱۵</div></header>
+<div class="progress"><i id="bar"></i></div>
+<main class="wrap">
+<section class="slide active hero">
+<div class="kicker">جلسه آموزشی تعاملی · ویژه دانش‌آموزان پایه نهم</div>
+<h1>خودرو را <span class="gradient">بشناسیم</span><br>ایمن و هوشمند مراقبت کنیم</h1>
+<p class="lead">از شناخت قطعات خودرو تا بازدید مایعات، تایر، فیوز و آشنایی با تعویض چرخ و زنجیر چرخ؛ قدم‌به‌قدم و از صفر.</p>
+<div><span class="pill">⏱ ۴۵ دقیقه</span><span class="pill">🎯 یادگیری با مثال و پرسش</span><span class="pill">🛡 ایمنی در اولویت</span></div>
+<div class="callout safe"><b>قرار امروز ما:</b> قرار نیست بدون آموزش و نظارت، زیر خودرو برویم یا قطعه‌ای را باز کنیم. هدف این جلسه شناخت، تشخیص و انجام درست کارها در شرایط ایمن و با نظارت بزرگسال متخصص است.</div>
 </section>
+
 <section class="slide">
- <div class="heading"><div class="number">۱</div><div><div class="lesson-tag">۵ دقیقه · ایجاد انگیزه</div><h2>خودرو چطور حرکت می‌کند؟</h2></div></div>
- <p class="sub">به تصویر متحرک زیر نگاه کن. برای حرکت خودرو، چندین بخش باید هماهنگ با هم کار کنند.</p>
- <div class="car-wrap"><div class="car">🚙</div><div style="font-weight:800;color:#275d91">موتور ← انتقال نیرو ← چرخ‌ها</div></div>
- <div class="panel"><div class="quiz-question">اگر روغن موتور به‌موقع بررسی و تعویض نشود، چه مشکلی ممکن است پیش بیاید؟</div><div class="answers" id="warmAnswers"><button class="answer" onclick="warm(this,false)">هیچ اتفاقی نمی‌افتد</button><button class="answer" onclick="warm(this,true)">قطعات موتور آسیب می‌بینند</button></div><div class="feedback" id="warmFeedback"></div></div>
- <div class="callout">نکته دبیر: از دانش‌آموزان بخواهید تجربه یا مشاهده خود از سرویس خودرو را در گروه بیان کنند.</div>
-</section>
-<section class="slide">
- <div class="heading"><div class="number">۲</div><div><div class="lesson-tag">۱۲ دقیقه · آموزش تصویری</div><h2>با قسمت‌های خودرو آشنا شویم</h2></div></div>
- <p class="sub">روی هر کارت تمرکز کن و وظیفه آن بخش را به خاطر بسپار.</p>
- <div class="grid">
-  <article class="part"><div class="emoji">⚙️</div><h3>موتور</h3><p>نیروی لازم برای حرکت خودرو را تولید می‌کند.</p></article>
-  <article class="part"><div class="emoji">🔩</div><h3>گیربکس</h3><p>نیروی موتور را متناسب با شرایط حرکت به چرخ‌ها منتقل می‌کند.</p></article>
-  <article class="part"><div class="emoji">🛑</div><h3>سیستم ترمز</h3><p>سرعت خودرو را کم می‌کند و آن را متوقف می‌سازد.</p></article>
-  <article class="part"><div class="emoji">🛞</div><h3>لاستیک‌ها</h3><p>ارتباط خودرو با سطح جاده را برقرار می‌کنند.</p></article>
-  <article class="part"><div class="emoji">🔋</div><h3>باتری</h3><p>برق موردنیاز برای راه‌اندازی و تجهیزات برقی را تأمین می‌کند.</p></article>
-  <article class="part"><div class="emoji">🌡️</div><h3>سیستم خنک‌کننده</h3><p>به کنترل دمای موتور کمک می‌کند.</p></article>
-  <article class="part"><div class="emoji">🧭</div><h3>سیستم فرمان</h3><p>جهت حرکت خودرو را کنترل می‌کند.</p></article>
-  <article class="part"><div class="emoji">〰️</div><h3>سیستم تعلیق</h3><p>ضربه‌های ناشی از ناهمواری مسیر را کاهش می‌دهد.</p></article>
-  <article class="part"><div class="emoji">💡</div><h3>چراغ‌ها</h3><p>به دید راننده و دیده‌شدن خودرو کمک می‌کنند.</p></article>
- </div>
- <div class="callout">همه این قسمت‌ها در کنار هم کار می‌کنند. خرابی یک بخش می‌تواند بر عملکرد و ایمنی خودرو اثر بگذارد.</div>
-</section>
-<section class="slide">
- <div class="heading"><div class="number">۳</div><div><div class="lesson-tag">۸ دقیقه · نگهداری</div><h2>چطور از خودرو مراقبت کنیم؟</h2></div></div>
- <p class="sub">بازدید دوره‌ای یعنی بررسی منظم بخش‌های مختلف خودرو برای پیشگیری از خرابی و افزایش ایمنی.</p>
- <div class="grid">
-  <article class="part"><div class="emoji">🛢️</div><h3>روغن موتور</h3><p>سطح روغن و زمان تعویض آن طبق دفترچه خودرو بررسی شود.</p></article>
-  <article class="part"><div class="emoji">💧</div><h3>مایع خنک‌کننده</h3><p>سطح مایع و سلامت سیستم خنک‌کننده بررسی شود.</p></article>
-  <article class="part"><div class="emoji">🛞</div><h3>لاستیک‌ها</h3><p>باد، عمق آج و آسیب‌دیدگی لاستیک بررسی شود.</p></article>
-  <article class="part"><div class="emoji">🛑</div><h3>ترمزها</h3><p>عملکرد ترمز و صداهای غیرعادی جدی گرفته شود.</p></article>
-  <article class="part"><div class="emoji">🔋</div><h3>باتری</h3><p>سلامت باتری و اتصالات آن بررسی شود.</p></article>
-  <article class="part"><div class="emoji">💡</div><h3>چراغ‌ها</h3><p>چراغ جلو، عقب، ترمز و راهنما بررسی شوند.</p></article>
- </div>
- <div class="callout"><strong>یادت باشد:</strong> زمان سرویس‌ها برای همه خودروها یکسان نیست؛ باید به دفترچه راهنمای همان خودرو مراجعه کرد.</div>
-</section>
-<section class="slide">
- <div class="heading"><div class="number">۴</div><div><div class="lesson-tag">۸ دقیقه · ایمنی</div><h2>ایمنی؛ مهم‌تر از هر چیزی</h2></div></div>
- <div class="grid">
-  <article class="part"><div class="emoji">🧍‍♂️</div><h3>کمربند ایمنی</h3><p>راننده و همه سرنشینان باید کمربند ببندند.</p></article>
-  <article class="part"><div class="emoji">📵</div><h3>تلفن همراه</h3><p>راننده هنگام حرکت نباید با تلفن همراه کار کند.</p></article>
-  <article class="part"><div class="emoji">🚸</div><h3>صندلی کودک</h3><p>کودک باید از صندلی ایمنی مناسب استفاده کند.</p></article>
-  <article class="part"><div class="emoji">⚠️</div><h3>چراغ هشدار</h3><p>چراغ‌های هشدار پشت آمپر نباید نادیده گرفته شوند.</p></article>
-  <article class="part"><div class="emoji">↔️</div><h3>فاصله ایمن</h3><p>رعایت سرعت مجاز و فاصله مناسب ضروری است.</p></article>
-  <article class="part"><div class="emoji">♨️</div><h3>موتور داغ</h3><p>درِ رادیاتور داغ را باز نکنید؛ خطر سوختگی دارد.</p></article>
- </div>
- <div class="callout">تعمیر خودرو باید توسط فرد آگاه و در شرایط ایمن انجام شود. برای بررسی بخش‌های خطرناک، به قطعات داغ یا متحرک دست نزنید.</div>
-</section>
-<section class="slide">
- <div class="heading"><div class="number">۵</div><div><div class="lesson-tag">۵ دقیقه · بازی اول</div><h2>بازی «کار هر قطعه چیه؟»</h2></div></div>
- <p class="sub">گزینه درست را انتخاب کن. با هر پاسخ درست امتیاز می‌گیری.</p>
- <div class="panel"><div class="pill" id="qCount">پرسش ۱ از ۵</div><div class="quiz-question" id="qText">کدام بخش خودرو وظیفه متوقف کردن آن را دارد؟</div><div class="answers" id="qAnswers"></div><div class="feedback" id="qFeedback" aria-live="polite"></div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="score" id="qScore">امتیاز: ۰</span><button class="btn" id="qNext" onclick="nextQuestion()" disabled>سؤال بعدی ←</button></div></div>
-</section>
-<section class="slide">
- <div class="heading"><div class="number">۶</div><div><div class="lesson-tag">۵ دقیقه · بازی دوم</div><h2>بازی «ایمن یا ناایمن؟»</h2></div></div>
- <p class="sub">برای هر موقعیت تصمیم بگیر: رفتار درست است یا خطرناک؟</p>
- <div class="panel"><div class="big-icon" id="safetyIcon">📱</div><div class="quiz-question" id="safetyText" style="text-align:center">راننده هنگام رانندگی پیامک می‌خواند.</div><div class="answers"><button class="answer" onclick="safetyAnswer(true)">🚫 ناایمن است</button><button class="answer" onclick="safetyAnswer(false)">✅ ایمن است</button></div><div class="feedback" id="safetyFeedback" style="text-align:center"></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="score" id="safetyScore">امتیاز: ۰</span><button class="btn" id="safetyNext" onclick="nextSafety()" disabled>موقعیت بعدی ←</button></div></div>
-</section>
-<section class="slide">
- <div class="heading"><div class="number">۷</div><div><div class="lesson-tag">۳ دقیقه · جمع‌بندی</div><h2>چک کن چه چیزهایی یاد گرفتی</h2></div></div>
- <div class="panel"><div class="quiz-question">کدام گزینه نمونه‌ای از بازدید دوره‌ای خودرو است؟</div><div class="answers" id="reviewAnswers"><button class="answer" onclick="review(this,false)">فقط شستن بدنه خودرو</button><button class="answer" onclick="review(this,true)">بررسی باد لاستیک‌ها و روغن موتور</button><button class="answer" onclick="review(this,false)">تزیین داخل خودرو</button><button class="answer" onclick="review(this,false)">روشن گذاشتن چراغ‌ها در پارکینگ</button></div><div class="feedback" id="reviewFeedback"></div></div>
- <div class="panel"><h3>سه نکته کلیدی امروز</h3><div class="steps"><div class="step"><b>۱</b><span>هر بخش خودرو وظیفه مشخصی دارد.</span></div><div class="step"><b>۲</b><span>بازدید منظم از خرابی و خطر پیشگیری می‌کند.</span></div><div class="step"><b>۳</b><span>رعایت ایمنی از جان سرنشینان محافظت می‌کند.</span></div></div></div>
-</section>
-<section class="slide">
- <div class="heading"><div class="number">۸</div><div><div class="lesson-tag">۷ دقیقه · تکلیف پایانی</div><h2>مأموریت خانه: بازرس خودرو شو!</h2></div></div>
- <div class="panel">
-  <div class="big-icon">📝</div><h3 style="text-align:center">ساخت چک‌لیست نگهداری و ایمنی خودرو</h3>
-  <p style="line-height:2">یک برگ A4 بردار و عنوان «چک‌لیست نگهداری و ایمنی خودرو» را بنویس. سپس جدول زیر را با خط‌کش رسم و کامل کن. لازم نیست در خانه خودرو داشته باشی؛ پاسخ‌ها را از مطالب همین کلاس بنویس.</p>
-  <table class="checklist"><thead><tr><th>ردیف</th><th>مورد بررسی</th><th>چرا اهمیت دارد؟</th></tr></thead><tbody>
-  <tr><td>۱</td><td>روغن موتور</td><td>جلوگیری از آسیب موتور</td></tr><tr><td>۲</td><td>باد لاستیک‌ها</td><td>افزایش ایمنی و کنترل خودرو</td></tr><tr><td>۳</td><td>چراغ‌ها</td><td>دید بهتر و دیده‌شدن</td></tr><tr><td>۴</td><td>ترمزها</td><td>توقف ایمن خودرو</td></tr><tr><td>۵</td><td>باتری</td><td>عملکرد تجهیزات برقی</td></tr><tr><td>۶</td><td>مایع خنک‌کننده</td><td>کنترل دمای موتور</td></tr><tr><td>۷</td><td>برف‌پاک‌کن</td><td>حفظ دید راننده</td></tr><tr><td>۸</td><td>کمربند ایمنی</td><td>محافظت از سرنشینان</td></tr></tbody></table>
-  <div class="callout"><strong>پرسش پایانی:</strong> به نظر تو کدام‌یک از موارد بالا اهمیت بیشتری در حفظ جان سرنشینان دارد؟ چرا؟ پاسخ را در ۲ تا ۳ خط بنویس.</div>
-  <h3>معیار ارزشیابی از ۱۰ نمره</h3><div class="steps"><div class="step"><b>۴</b><span>تکمیل ۸ مورد چک‌لیست</span></div><div class="step"><b>۲</b><span>توضیح اهمیت موارد</span></div><div class="step"><b>۲</b><span>پاسخ به پرسش پایانی</span></div><div class="step"><b>۲</b><span>نظم و خوانایی</span></div></div>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap"><span class="pill">مهلت تحویل: ۳ روز</span><span>📩 ارسال تصویر برگه در ایتا برای دبیر</span></div>
- </div>
- <div class="panel finish"><div class="big-icon">🏁</div><h2>آفرین! کلاس به پایان رسید.</h2><p>یادمان باشد: خودروی سالم و رانندگی ایمن، با آگاهی و مراقبت آغاز می‌شود.</p><button class="btn green" onclick="goTo(0)">بازگشت به ابتدای کلاس ↺</button></div>
-</section>
-</main>
-<nav class="footer-nav"><button class="btn secondary" id="prev" onclick="prev()">→ قبلی</button><span class="counter" id="counter">۱ / ۹</span><button class="btn" id="next" onclick="next()">بعدی ←</button></nav>
+<div class="kicker">بخش ۱ · ۲ دقیقه</div><h2>در پایان این کلاس چه بلد خواهیم بود؟</h2>
+<div class="grid">
+<div class="card"><span class="icon">🧠</span><h3>شناخت خودرو</h3><p>بدانیم خودرو چگونه حرکت می‌کند و قطعات اصلی کجا هستند.</p></div>
+<div class="card"><span class="icon">🔍</span><h3>بازدیدهای ساده</h3><p>سطح مایعات، وضعیت تایر و نشانه‌های غیرعادی را بشناسیم.</p></div>
+<div class="card"><span class="icon">🧰</span><h3>آشنایی با مهارت‌ها</h3><p>مراحل کلی تعویض فیوز، چرخ پنچر و بستن زنجیر چرخ را یاد بگیریم.</p></div>
+<div class="card"><span class="icon">🦺</span><h3>ایمنی و مسئولیت</h3><p>بدانیم چه کاری را خودمان انجام ندهیم و چه زمانی کمک متخصص لازم است.</p></div>
 </div>
+<p class="muted">نقشه زمانی: شناخت خودرو ۶ دقیقه · بازدیدهای دوره‌ای ۱۸ دقیقه · فیوز و تایر ۸ دقیقه · چرخ و زنجیر چرخ ۶ دقیقه · جمع‌بندی و آزمون ۷ دقیقه.</p>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۲ · ۳ دقیقه</div><h2>خودرو چیست و چطور حرکت می‌کند؟</h2>
+<p>خودرو وسیله‌ای نقلیه است که با تبدیل انرژی سوخت یا برق به حرکت، ما و بارها را جابه‌جا می‌کند. در خودروی بنزینی، موتور انرژی سوخت را به حرکت چرخ‌ها تبدیل می‌کند.</p>
+<div class="diagram"><div class="part">⛽ سوخت / 🔋 برق</div><span class="arrow">←</span><div class="part">⚙️ موتور</div><span class="arrow">←</span><div class="part">🔩 انتقال نیرو</div><span class="arrow">←</span><div class="part">🛞 چرخ‌ها</div></div>
+<div class="grid">
+<div class="card"><h3>موتور</h3><p>مانند قلب خودرو؛ نیروی لازم برای حرکت را تولید می‌کند.</p></div>
+<div class="card"><h3>گیربکس</h3><p>مانند تنظیم‌کننده نیرو و سرعت؛ کمک می‌کند خودرو با شرایط مختلف حرکت کند.</p></div>
+<div class="card"><h3>ترمز</h3><p>سرعت خودرو را کم می‌کند یا آن را متوقف می‌سازد.</p></div>
+<div class="card"><h3>باتری</h3><p>برق لازم برای روشن‌شدن و تجهیزات برقی را فراهم می‌کند.</p></div>
+</div>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۲ · ۳ دقیقه</div><h2>زیر کاپوت و اطراف خودرو را بشناسیم</h2>
+<p>کاپوت، درِ جلویی محفظه موتور است. با بازکردن آن (فقط در حالت خاموش و طبق آموزش)، چند قطعه مهم را می‌بینیم.</p>
+<div class="grid three">
+<div class="card"><span class="icon">🛢️</span><h3>موتور و روغن</h3><p>روغن با کاهش اصطکاک، از قطعات متحرک موتور محافظت می‌کند.</p></div>
+<div class="card"><span class="icon">🌡️</span><h3>رادیاتور و مخزن خنک‌کننده</h3><p>به کنترل دمای موتور کمک می‌کنند.</p></div>
+<div class="card"><span class="icon">🧴</span><h3>مخزن شیشه‌شور</h3><p>مایع شست‌وشوی شیشه جلو را نگه می‌دارد.</p></div>
+<div class="card"><span class="icon">🛑</span><h3>مخزن روغن ترمز</h3><p>مایع هیدرولیکی سامانه ترمز را نگه می‌دارد.</p></div>
+<div class="card"><span class="icon">🔋</span><h3>باتری</h3><p>معمولاً جعبه‌ای با قطب مثبت و منفی است.</p></div>
+<div class="card"><span class="icon">🧩</span><h3>جعبه فیوز</h3><p>فیوزها از مدارهای الکتریکی در برابر جریان بیش از حد محافظت می‌کنند.</p></div>
+</div>
+<div class="callout"><b>نکته:</b> جای دقیق مخزن‌ها و قطعات در خودروهای مختلف یکسان نیست. دفترچه راهنمای همان خودرو، مرجع اصلی شناسایی آن‌هاست.</div>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۳ · ۲ دقیقه</div><h2>قانون طلایی بازدیدهای دوره‌ای</h2>
+<div class="grid">
+<div class="card"><span class="icon">🅿️</span><h3>خودرو در جای امن</h3><p>سطح صاف، دور از رفت‌وآمد، ترمز دستی کشیده و موتور خاموش؛ برای اندازه‌گیری روغن، موتور باید طبق دستور سازنده خنک یا در وضعیت توصیه‌شده باشد.</p></div>
+<div class="card"><span class="icon">🧤</span><h3>وسایل و پوشش مناسب</h3><p>دستکش مناسب، کفش بسته، لباس بدون آویز و دستمال تمیز. مو و لباس را از قطعات متحرک دور نگه داریم.</p></div>
+<div class="card"><span class="icon">📖</span><h3>دفترچه راهنما</h3><p>نوع مایع، محل مخزن، فشار تایر و روش درست هر خودرو را از دفترچه پیدا کنیم.</p></div>
+<div class="card"><span class="icon">👀</span><h3>فقط مشاهده و بررسی</h3><p>نشتی، بوی سوختگی، دود، صدای غیرعادی یا چراغ هشدار را جدی بگیریم و به بزرگسال مسئول اطلاع دهیم.</p></div>
+</div>
+<div class="callout danger"><b>هرگز:</b> درِ مخزن خنک‌کننده را وقتی موتور داغ است باز نکنید؛ به تسمه، فن و قطعات داغ دست نزنید؛ زیر خودرویی که فقط با جک بالا رفته نروید.</div>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۳ · ۳ دقیقه</div><h2>۱) بررسی سطح مایع خنک‌کننده موتور</h2>
+<p>موتور هنگام کار گرما تولید می‌کند. مایع خنک‌کننده گرما را جابه‌جا می‌کند تا دمای موتور در محدوده مناسب بماند. این مایع معمولاً در مخزن انبساط نیمه‌شفاف دیده می‌شود.</p>
+<div class="grid">
+<div class="card"><h3>چطور سطح را بخوانیم؟</h3><p>روی مخزن معمولاً دو نشانه <b>MIN</b> (حداقل) و <b>MAX</b> (حداکثر) وجود دارد. سطح مایع در حالت سرد باید مطابق دستور سازنده، معمولاً بین این دو علامت باشد.</p></div>
+<div class="card"><h3>اگر کم بود؟</h3><p>کم‌شدن مایع ممکن است نشانه نشتی یا ایراد باشد. به بزرگسال یا تعمیرکار اطلاع دهید؛ فقط مایع با مشخصات توصیه‌شده سازنده استفاده شود.</p></div>
+</div>
+<div class="callout danger">⛔ هشدار بسیار مهم: هرگز درِ رادیاتور یا مخزن تحت فشار را در حالت داغ باز نکنید. بخار و مایع داغ می‌تواند سوختگی شدید ایجاد کند.</div>
+<p class="muted">نشانه‌های هشدار: بالا رفتن آمپر دما، بخار، بوی غیرعادی یا لکه مایع زیر خودرو. در این حالت ادامه رانندگی می‌تواند خطرناک باشد.</p>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۳ · ۳ دقیقه</div><h2>۲) بررسی سطح مایع ترمز</h2>
+<p>ترمز با ایجاد اصطکاک، سرعت چرخ‌ها را کم می‌کند. در بسیاری از خودروها نیروی پای راننده از طریق مایع ترمز در لوله‌ها منتقل می‌شود.</p>
+<div class="diagram"><div class="part">🦶 پدال ترمز</div><span class="arrow">←</span><div class="part">🧴 مایع ترمز</div><span class="arrow">←</span><div class="part">🛞 ترمز چرخ‌ها</div></div>
+<ul class="steps"><li>خودرو را در محل امن و طبق دفترچه در وضعیت مناسب قرار دهید.</li><li>مخزن را از بیرون پیدا کنید و علامت‌های MIN و MAX را بخوانید.</li><li>سطح پایین‌تر از حد مجاز یا کاهش غیرعادی را به بزرگسال/تعمیرکار گزارش کنید.</li></ul>
+<div class="callout danger">مایع ترمز را خودسرانه اضافه نکنید و درِ مخزن را بی‌دلیل باز نکنید. کاهش سطح می‌تواند نشانه فرسودگی لنت یا نشتی باشد. اگر چراغ ترمز روشن است یا پدال غیرعادی شده، خودرو نباید به حرکت ادامه دهد تا بررسی تخصصی انجام شود.</div>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۳ · ۳ دقیقه</div><h2>۳) بررسی سطح روغن موتور</h2>
+<p>روغن موتور بین قطعات حرکت می‌کند تا اصطکاک و سایش را کاهش دهد، به خنک‌کاری کمک کند و آلودگی‌ها را در خود نگه دارد.</p>
+<div class="grid">
+<div class="card"><h3>میله اندازه‌گیری روغن</h3><p>در بسیاری از خودروها میله‌ای با دستگیره رنگی وجود دارد. نوک آن علامت حداقل و حداکثر دارد.</p></div>
+<div class="card"><h3>روش کلی (با نظارت)</h3><p>خودرو روی سطح صاف و موتور خاموش باشد. زمان انتظار و شرایط اندازه‌گیری را از دفترچه بخوانید؛ میله را بیرون آورده، پاک کنید، دوباره کامل جا بزنید و بیرون بیاورید تا سطح خوانده شود.</p></div>
+</div>
+<div class="diagram"><div class="part">کمتر از MIN<br><small>نیازمند بررسی</small></div><span class="arrow">←</span><div class="part">بین MIN و MAX<br><small>محدوده مجاز</small></div><span class="arrow">←</span><div class="part">بالاتر از MAX<br><small>بیش از حد</small></div></div>
+<div class="callout">روغن نامناسب یا مقدار کم و زیاد آن می‌تواند به موتور آسیب بزند. نوع و گرانروی روغن باید دقیقاً مطابق دفترچه باشد؛ اضافه‌کردن روغن را به فرد آموزش‌دیده بسپارید.</div>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۳ · ۲ دقیقه</div><h2>۴) بررسی باتری و مایع باتری</h2>
+<p>باتری انرژی الکتریکی لازم برای استارت و بسیاری از تجهیزات را فراهم می‌کند. همه باتری‌ها قابل بازکردن و بررسی مایع نیستند.</p>
+<div class="grid">
+<div class="card"><span class="icon">🔋</span><h3>باتری بدون نیاز به سرویس</h3><p>بسیاری از باتری‌های امروزی مهروموم‌شده‌اند. آن‌ها را باز نکنید و چیزی به آن‌ها اضافه نکنید.</p></div>
+<div class="card"><span class="icon">⚠️</span><h3>باتری دارای درپوش سرویس</h3><p>در برخی مدل‌های قدیمی‌تر، بررسی الکترولیت فقط طبق دستور سازنده و توسط فرد آموزش‌دیده انجام می‌شود.</p></div>
+</div>
+<div class="callout danger">الکترولیت باتری خورنده است و باتری می‌تواند گاز قابل اشتعال تولید کند. هرگز با دست خالی، ابزار فلزی یا شعله نزدیک باتری کار نکنید؛ قطب‌ها را اتصال کوتاه نکنید و درپوش‌ها را خودسرانه باز نکنید.</div>
+<p>برای بازدید ساده، فقط از بیرون به ترک، بادکردگی، نشتی یا خوردگی شدید اتصالات نگاه کنید و هر مورد غیرعادی را گزارش دهید.</p>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۳ · ۲ دقیقه</div><h2>۵) بررسی مایع شیشه‌شور</h2>
+<p>این مایع از طریق نازل‌ها روی شیشه پاشیده می‌شود تا گردوغبار و آلودگی پاک شود و دید راننده بهتر بماند.</p>
+<div class="grid">
+<div class="card"><h3>مخزن را پیدا کنیم</h3><p>درپوش آن معمولاً نماد شیشه و پاشش آب دارد. محل آن بسته به خودرو متفاوت است.</p></div>
+<div class="card"><h3>چه چیزی بریزیم؟</h3><p>مایع شیشه‌شور مناسب فصل و توصیه‌شده سازنده. آب خالی ممکن است در سرما یخ بزند یا رسوب ایجاد کند.</p></div>
+</div>
+<div class="callout safe">برخلاف مخزن خنک‌کننده، مخزن شیشه‌شور معمولاً برای پرکردن توسط کاربر طراحی شده است؛ اما باز هم باید موتور خاموش باشد و از ریختن مایع روی قطعات برقی خودداری شود.</div>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۳ · ۳ دقیقه</div><h2>۶) بررسی فرسایش و باد تایر</h2>
+<p>تایر تنها بخش خودروست که با سطح جاده تماس مستقیم دارد. سلامت آن روی ترمزگیری، فرمان‌پذیری، مصرف سوخت و ایمنی اثر می‌گذارد.</p>
+<div class="grid">
+<div class="card"><span class="icon">🔎</span><h3>فرسایش آج</h3><p>آج شیارهای روی تایر است که به چسبندگی و تخلیه آب کمک می‌کند. ترک، برآمدگی، بریدگی، ساییدگی نامنظم یا آج بسیار کم، نیازمند بررسی متخصص است.</p></div>
+<div class="card"><span class="icon">💨</span><h3>فشار باد</h3><p>فشار را با فشارسنج و وقتی تایرها سردند اندازه بگیرید. عدد درست را از برچسب ستون در یا دفترچه خودرو بخوانید، نه از عدد حداکثر روی دیواره تایر.</p></div>
+</div>
+<div class="callout">کم‌بادی می‌تواند باعث داغ‌شدن و آسیب تایر شود؛ پربادی هم سطح تماس را کم و سواری را نامناسب می‌کند. فشار تایر زاپاس را نیز طبق برنامه بررسی کنید.</div>
+<p class="muted">بازدید چشمی: هر چهار تایر، دیواره‌ها و وجود میخ یا جسم خارجی را بررسی کنید؛ جسم فرو رفته را بیرون نکشید.</p>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۴ · ۳ دقیقه</div><h2>۷) تعویض فیوز خودرو؛ آشنایی با منطق کار</h2>
+<p>فیوز قطعه‌ای کوچک در مدار برق است. اگر جریان بیش از حد شود، بخش داخلی فیوز قطع می‌شود تا از سیم‌کشی و تجهیزات محافظت کند.</p>
+<div class="diagram"><div class="part">⚡ جریان بیش از حد</div><span class="arrow">←</span><div class="part">🧩 فیوز قطع می‌شود</div><span class="arrow">←</span><div class="part">🛡 حفاظت از مدار</div></div>
+<ul class="steps"><li>خودرو را در جای امن متوقف و خاموش کنید؛ کلید را خارج کنید.</li><li>با دفترچه، جعبه فیوز و فیوز مربوط به وسیله معیوب را شناسایی کنید.</li><li>فقط با فیوزکش مناسب و طبق دستور سازنده، فیوز را بررسی کنید.</li><li>اگر تعویض لازم بود، فقط فیوز هم‌نوع و دقیقاً با آمپر یکسان نصب شود.</li><li>اگر فیوز تازه دوباره سوخت، فیوز قوی‌تر نگذارید؛ احتمال اتصال یا ایراد وجود دارد و باید متخصص بررسی کند.</li></ul>
+<div class="callout danger">هرگز فیوز را با سیم، فویل یا قطعه فلزی جایگزین نکنید. تعویض فیوز با آمپر بالاتر می‌تواند باعث داغ‌شدن سیم‌ها و آتش‌سوزی شود.</div>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۴ · ۳ دقیقه</div><h2>۸) تعویض چرخ پنچر؛ چه چیزهایی باید بدانیم؟</h2>
+<p>پنچری یعنی تایر سوراخ یا آسیب‌دیده و باد آن کم یا خالی شده است. تعویض چرخ کنار جاده کاری پرخطر است؛ اینجا مراحل را برای شناخت یاد می‌گیریم، نه اجرای بدون نظارت.</p>
+<ul class="steps"><li>در صورت امکان در محل کاملاً امن و دور از ترافیک توقف کنید؛ فلاشر را روشن کنید و سرنشینان در جای امن بمانند.</li><li>ترمز دستی را بکشید، دنده را در وضعیت مناسب بگذارید و در صورت امکان چرخ مقابل را مهار کنید.</li><li>ابزار، زاپاس و نقاط مجاز جک را از دفترچه خودرو شناسایی کنید.</li><li>مهره‌ها، جک‌زدن و جابه‌جایی چرخ باید فقط روی سطح محکم و صاف، با روش سازنده و توسط فرد آموزش‌دیده انجام شود.</li><li>چرخ زاپاس و مهره‌ها باید طبق ترتیب و گشتاور تعیین‌شده سازنده بسته شوند؛ سپس فشار باد زاپاس بررسی شود.</li></ul>
+<div class="callout danger">زیر خودرویی که فقط با جک بالا رفته نروید. روی شیب، خاک نرم یا کنار مسیر پرتردد چرخ را عوض نکنید. اگر محل امن نیست، با امداد خودرو تماس بگیرید.</div>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۴ · ۳ دقیقه</div><h2>۹) زنجیر چرخ؛ برای مسیر برفی</h2>
+<p>زنجیر چرخ وسیله‌ای است که روی تایر نصب می‌شود تا در برخی شرایط برفی و یخی چسبندگی بیشتری ایجاد کند. زنجیر نامناسب یا نصب نادرست می‌تواند به خودرو آسیب بزند.</p>
+<div class="grid">
+<div class="card"><h3>پیش از حرکت</h3><p>سازگاری زنجیر با اندازه تایر و فضای اطراف آن را از دفترچه بررسی کنید. نوع زنجیر و چرخ‌های مجاز برای نصب را سازنده تعیین می‌کند.</p></div>
+<div class="card"><h3>نصب و استفاده</h3><p>در محل امن و دور از ترافیک، روی سطح صاف و طبق دستور زنجیر نصب کنید. پس از حرکت کوتاه در محل امن، کشش و قرارگیری آن را دوباره بررسی کنید.</p></div>
+</div>
+<div class="callout danger">با زنجیر چرخ باید آهسته و مطابق محدودیت سرعت سازنده زنجیر حرکت کرد. روی آسفالت خشک رانندگی نکنید و به محض پایان مسیر برفی، در محل امن آن را باز کنید.</div>
+<p class="muted">اگر نصب برایتان دشوار است، از فرد آموزش‌دیده کمک بگیرید. پیش از سفر زمستانی، نصب زنجیر را در محیط امن تمرین کنید.</p>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۵ · ۲ دقیقه</div><h2>بهداشت و ایمنی؛ قهرمان واقعی کارگاه</h2>
+<div class="grid">
+<div class="card"><h3>قبل از کار</h3><p>محیط روشن و خلوت، خودرو خاموش و ثابت، ابزار سالم، کفش بسته و دستکش مناسب.</p></div>
+<div class="card"><h3>هنگام کار</h3><p>از قطعات داغ و متحرک دور بمانید؛ مایعات را نچشید؛ از تماس با پوست و چشم جلوگیری کنید؛ اطراف را تمیز نگه دارید.</p></div>
+<div class="card"><h3>پس از کار</h3><p>ابزار را جمع کنید، دست‌ها را با آب و صابون بشویید و پسماند روغن و مایعات را در فاضلاب یا خاک نریزید.</p></div>
+<div class="card"><h3>چه زمانی توقف کنیم؟</h3><p>نشتی، دود، بوی سوختگی، جرقه، صدای غیرعادی، خودرو ناپایدار یا نبود ابزار و آموزش کافی.</p></div>
+</div>
+<div class="callout safe">در کلاس مجازی، بازدید واقعی را فقط با حضور و اجازه بزرگسال مسئول انجام دهید. هیچ‌کس برای گرفتن عکس یا فیلم نباید به خودرو یا خیابان ناامن نزدیک شود.</div>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۶ · ۳ دقیقه</div><h2>چک‌لیست بازدید دوره‌ای خودرو</h2>
+<p>این چک‌لیست برای یادآوری است؛ فاصله زمانی دقیق بازدیدها را دفترچه خودرو و برنامه سرویس سازنده تعیین می‌کند.</p>
+<div class="card checklist">
+<label><input type="checkbox"> <span>سطح مایع خنک‌کننده از بیرون و در حالت سرد بررسی شده است.</span></label>
+<label><input type="checkbox"> <span>سطح مایع ترمز از بیرون در محدوده مجاز است و هشدار غیرعادی دیده نمی‌شود.</span></label>
+<label><input type="checkbox"> <span>سطح روغن موتور طبق روش دفترچه بررسی شده است.</span></label>
+<label><input type="checkbox"> <span>باتری از نظر ظاهری، نشتی یا آسیب بررسی شده؛ درپوشی باز نشده است.</span></label>
+<label><input type="checkbox"> <span>مایع شیشه‌شور کافی است.</span></label>
+<label><input type="checkbox"> <span>تایرها از نظر باد، آج، ترک و برآمدگی بررسی شده‌اند.</span></label>
+<label><input type="checkbox"> <span>چراغ‌ها، برف‌پاک‌کن‌ها و نشانه‌های هشدار بررسی شده‌اند.</span></label>
+<label><input type="checkbox"> <span>ابزار ضروری و زاپاس، در صورت وجود، در وضعیت مناسب‌اند.</span></label>
+</div>
+<p class="muted">تیک‌زدن این فهرست جای سرویس تخصصی، بازدید فنی یا تعمیر را نمی‌گیرد.</p>
+</section>
+
+<section class="slide">
+<div class="kicker">بخش ۷ · ۵ دقیقه</div><h2>آزمون کوتاه؛ ببینیم چه یاد گرفتیم</h2>
+<div class="quiz" data-answer="b"><b>۱) چه زمانی نباید درِ مخزن مایع خنک‌کننده را باز کنیم؟</b><label><input type="radio" name="q1" value="a"> وقتی خودرو خاموش و کاملاً سرد است</label><label><input type="radio" name="q1" value="b"> وقتی موتور داغ است</label><label><input type="radio" name="q1" value="c"> وقتی دفترچه راهنما را می‌خوانیم</label><div class="feedback"></div></div>
+<div class="quiz" data-answer="a"><b>۲) اگر فیوز دوباره بسوزد، چه کار درست است؟</b><label><input type="radio" name="q2" value="a"> بررسی توسط متخصص؛ فیوز قوی‌تر نصب نکنیم</label><label><input type="radio" name="q2" value="b"> فیوز با آمپر بالاتر بگذاریم</label><label><input type="radio" name="q2" value="c"> آن را با فویل بپوشانیم</label><div class="feedback"></div></div>
+<div class="quiz" data-answer="c"><b>۳) فشار باد مناسب تایر را از کجا پیدا می‌کنیم؟</b><label><input type="radio" name="q3" value="a"> حدس خودمان</label><label><input type="radio" name="q3" value="b"> عدد حداکثر روی دیواره تایر</label><label><input type="radio" name="q3" value="c"> برچسب خودرو یا دفترچه راهنما</label><div class="feedback"></div></div>
+<div class="quiz" data-answer="b"><b>۴) آیا می‌توان زیر خودرویی رفت که فقط با جک بالا رفته است؟</b><label><input type="radio" name="q4" value="a"> بله، اگر سریع باشیم</label><label><input type="radio" name="q4" value="b"> هرگز</label><label><input type="radio" name="q4" value="c"> فقط با کفش مناسب</label><div class="feedback"></div></div>
+<button class="btn" onclick="checkQuiz()">بررسی پاسخ‌ها</button> <span id="score" class="muted"></span>
+</section>
+
+<section class="slide">
+<div class="kicker">پایان کلاس · ۲ دقیقه</div><h2>سه پیام مهمی که با خود می‌بریم</h2>
+<div class="grid">
+<div class="card"><span class="icon">🔍</span><h3>مشاهده دقیق</h3><p>بازدید منظم و شناخت نشانه‌های هشدار، از بسیاری از خرابی‌ها و خطرها پیشگیری می‌کند.</p></div>
+<div class="card"><span class="icon">📘</span><h3>دفترچه راهنما</h3><p>برای هر خودرو، نوع مایع، فشار تایر، فیوز و روش سرویس می‌تواند متفاوت باشد.</p></div>
+<div class="card"><span class="icon">🦺</span><h3>ایمنی قبل از مهارت</h3><p>اگر کاری خطرناک، ناآشنا یا خارج از توان ماست، توقف می‌کنیم و از فرد متخصص کمک می‌گیریم.</p></div>
+</div>
+<div class="callout safe"><b>فعالیت پیشنهادی پس از کلاس:</b> با اجازه یکی از بزرگ‌ترها، فقط از فاصله ایمن و بدون بازکردن قطعات، سه مورد را در خودروی خانواده پیدا کنید: مخزن شیشه‌شور، برچسب فشار باد تایر و دفترچه راهنما. نام آن‌ها را یادداشت کنید.</div>
+<h3>آفرین! شما یک قدم به مراقبت آگاهانه از خودرو نزدیک‌تر شدید. 🌟</h3>
+</section>
+<footer>تهیه‌شده برای تدریس مجازی پودمان خودرو · کار و فناوری پایه نهم<br>محتوای آموزشی عمومی است؛ دستورالعمل و مشخصات دفترچه همان خودرو اولویت دارد.</footer>
+</main>
+<nav class="nav"><button class="btn secondary" id="prev" onclick="move(-1)">قبلی</button><span class="counter" id="counter">۱ از ۱۵</span><button class="btn" id="next" onclick="move(1)">بعدی ←</button><button class="btn secondary" onclick="window.print()">چاپ / PDF</button></nav>
 <script>
 const slides=[...document.querySelectorAll('.slide')];let current=0;
-function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
-function goTo(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('active',k===current));document.getElementById('counter').textContent=fa(current+1)+' / '+fa(slides.length);document.getElementById('topCount').textContent=fa(current+1)+' از '+fa(slides.length);document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').textContent=current===slides.length-1?'پایان':'بعدی ←';window.scrollTo({top:0,behavior:'smooth'})}
-function next(){if(current<slides.length-1)goTo(current+1)}function prev(){if(current>0)goTo(current-1)}
-function warm(btn,ok){document.querySelectorAll('#warmAnswers .answer').forEach(x=>x.disabled=true);btn.classList.add(ok?'correct':'wrong');document.getElementById('warmFeedback').textContent=ok?'آفرین! روغن از قطعات موتور محافظت می‌کند.':'دوباره فکر کن؛ روغن‌کاری نامناسب می‌تواند به موتور آسیب بزند.'}
-const questions=[
- ['کدام بخش خودرو وظیفه متوقف کردن آن را دارد؟',['موتور','سیستم ترمز','باتری','گیربکس'],1,'ترمز باعث کاهش سرعت و توقف خودرو می‌شود.'],
- ['کدام بخش نیروی لازم برای حرکت را تولید می‌کند؟',['موتور','چراغ‌ها','برف‌پاک‌کن','باتری'],0,'موتور نیروی لازم برای حرکت را تولید می‌کند.'],
- ['وظیفه اصلی باتری چیست؟',['خنک کردن موتور','کنترل فرمان','تأمین انرژی الکتریکی','کم کردن سرعت'],2,'باتری انرژی الکتریکی موردنیاز خودرو را تأمین می‌کند.'],
- ['کدام مورد باید به‌طور دوره‌ای بررسی شود؟',['رنگ بدنه','فشار باد لاستیک','روکش صندلی','آهنگ پخش خودرو'],1,'فشار باد و سلامت لاستیک‌ها در ایمنی مؤثر است.'],
- ['کدام بخش جهت حرکت خودرو را کنترل می‌کند؟',['سیستم فرمان','رادیاتور','باتری','ترمز دستی'],0,'سیستم فرمان جهت حرکت خودرو را کنترل می‌کند.']
-];let qi=0,qscore=0,qlocked=false;
-function renderQ(){let q=questions[qi];document.getElementById('qCount').textContent='پرسش '+fa(qi+1)+' از '+fa(questions.length);document.getElementById('qText').textContent=q[0];document.getElementById('qFeedback').textContent='';document.getElementById('qNext').disabled=true;qlocked=false;document.getElementById('qAnswers').innerHTML='';q[1].forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>answerQ(b,i);document.getElementById('qAnswers').appendChild(b)})}
-function answerQ(btn,i){if(qlocked)return;qlocked=true;let q=questions[qi];document.querySelectorAll('#qAnswers .answer').forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add('correct')});if(i===q[2]){qscore++;document.getElementById('qScore').textContent='امتیاز: '+fa(qscore);document.getElementById('qFeedback').textContent='درست گفتی! '+q[3]}else{btn.classList.add('wrong');document.getElementById('qFeedback').textContent='پاسخ درست: '+q[1][q[2]]+'؛ '+q[3]}document.getElementById('qNext').disabled=false;document.getElementById('qNext').textContent=qi===questions.length-1?'پایان بازی':'سؤال بعدی ←'}
-function nextQuestion(){if(qi<questions.length-1){qi++;renderQ()}else{document.getElementById('qText').textContent='بازی تمام شد! امتیاز تو: '+fa(qscore)+' از '+fa(questions.length);document.getElementById('qAnswers').innerHTML='';document.getElementById('qFeedback').textContent='آفرین! حالا بازی ایمنی را انجام بده.';document.getElementById('qNext').disabled=true}}
-const safety=[['راننده هنگام رانندگی پیامک می‌خواند.','📱',true,'این کار تمرکز راننده را مختل می‌کند.'],['همه سرنشینان کمربند ایمنی می‌بندند.','🧍‍♀️',false,'کمربند ایمنی از سرنشینان محافظت می‌کند.'],['راننده درِ رادیاتور داغ را باز می‌کند.','♨️',true,'مایع و بخار داغ می‌تواند باعث سوختگی شود.'],['فشار باد لاستیک‌ها به‌طور منظم بررسی می‌شود.','🛞',false,'این کار به کنترل بهتر و ایمنی خودرو کمک می‌کند.'],['راننده سرعت مجاز را رعایت می‌کند.','🚦',false,'رعایت سرعت مجاز احتمال تصادف را کاهش می‌دهد.']];
-let si=0,sscore=0,slocked=false;
-function safetyAnswer(isUnsafe){if(slocked)return;slocked=true;let s=safety[si],ok=isUnsafe===s[2];if(ok)sscore++;document.getElementById('safetyScore').textContent='امتیاز: '+fa(sscore);document.getElementById('safetyFeedback').textContent=(ok?'آفرین، درست تشخیص دادی! ':'این پاسخ درست نبود. ')+s[3];document.querySelectorAll('#safetyText ~ .answers .answer').forEach(b=>b.disabled=true);document.getElementById('safetyNext').disabled=false;document.getElementById('safetyNext').textContent=si===safety.length-1?'پایان بازی':'موقعیت بعدی ←'}
-function nextSafety(){if(si<safety.length-1){si++;slocked=false;let s=safety[si];document.getElementById('safetyIcon').textContent=s[1];document.getElementById('safetyText').textContent=s[0];document.getElementById('safetyFeedback').textContent='';document.querySelectorAll('#safetyText ~ .answers .answer').forEach(b=>b.disabled=false);document.getElementById('safetyNext').disabled=true}else{document.getElementById('safetyText').textContent='بازی تمام شد! امتیاز تو: '+fa(sscore)+' از '+fa(safety.length);document.getElementById('safetyFeedback').textContent='برای ایمنی خود و دیگران همیشه مسئولانه رفتار کن.';document.getElementById('safetyNext').disabled=true}}
-function review(btn,ok){document.querySelectorAll('#reviewAnswers .answer').forEach(b=>b.disabled=true);btn.classList.add(ok?'correct':'wrong');document.getElementById('reviewFeedback').textContent=ok?'آفرین! بازدیدهای دوره‌ای به سلامت و ایمنی خودرو کمک می‌کنند.':'این گزینه پاسخ مناسبی نیست. به موارد سرویس دوره‌ای فکر کن.'}
-renderQ();goTo(0);
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')next();if(e.key==='ArrowRight')prev()});
+const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function show(){slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('counter').textContent=fa(current+1)+' از '+fa(slides.length);document.getElementById('topCount').textContent=fa(current+1)+' / '+fa(slides.length);document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===slides.length-1;window.scrollTo({top:0,behavior:'smooth'});}
+function move(d){current=Math.max(0,Math.min(slides.length-1,current+d));show()}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(1);if(e.key==='ArrowRight')move(-1)});
+function checkQuiz(){let score=0;document.querySelectorAll('.quiz').forEach((q,i)=>{const chosen=q.querySelector('input:checked');const ok=chosen&&chosen.value===q.dataset.answer;const f=q.querySelector('.feedback');f.textContent=chosen?(ok?'آفرین! پاسخ درست است. 🌟':'این پاسخ درست نیست؛ دوباره به نکته آموزشی فکر کن.'):'هنوز پاسخی انتخاب نکرده‌ای.';if(ok)score++;});document.getElementById('score').textContent='نتیجه: '+fa(score)+' از ۴ پاسخ درست';}
+show();
 </script>
 </body></html>
